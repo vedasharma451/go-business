@@ -11,36 +11,31 @@ const ReferralDetails = () => {
   const history = useHistory()
 
   useEffect(() => {
-    getDetail()
-  }, [id])
-
-  const getDetail = async () => {
     const token = Cookies.get('jwt_token')
     const url = `https://v9fes04dwf.execute-api.eu-north-1.amazonaws.com/api/referrals?id=${id}`
     const options = {
       method: 'GET',
       headers: {Authorization: `Bearer ${token}`},
     }
-    const response = await fetch(url, options)
-    const data = await response.json()
-    if (response.ok) {
-      const res = data.data
-      if (res.id !== undefined) {
-        setItem(res)
-      } else if (res.referrals !== undefined) {
-        const row = res.referrals.find(each => String(each.id) === id)
-        if (row !== undefined) {
-          setItem(row)
+    fetch(url, options)
+      .then(res => res.json())
+      .then(data => {
+        const res = data.data
+        if (res.id !== undefined) {
+          setItem(res)
+        } else if (res.referrals !== undefined) {
+          const row = res.referrals.find(each => String(each.id) === id)
+          if (row !== undefined) {
+            setItem(row)
+          } else {
+            setFailed(true)
+          }
         } else {
           setFailed(true)
         }
-      } else {
-        setFailed(true)
-      }
-    } else {
-      setFailed(true)
-    }
-  }
+      })
+      .catch(() => setFailed(true))
+  }, [id])
 
   const onBack = () => {
     history.replace('/')
