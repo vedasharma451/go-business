@@ -1,0 +1,110 @@
+.det-wrap {
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
+
+.det-body {
+  padding: 22px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.det-head {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.det-sub {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 18px;
+}
+
+.det-card {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.det-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.det-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.service-badge {
+  background-color: #eef2ff;
+  color: #4338ca;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.det-divider {
+  height: 1px;
+  background-color: #e5e7eb;
+  margin-bottom: 14px;
+}
+
+.det-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.det-row:last-child {
+  border-bottom: none;
+}
+
+.det-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.det-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nf-head {
+  font-size: 19px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.load-msg {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 14px;
+  color: #6b7280;
+}

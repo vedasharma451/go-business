@@ -1,0 +1,31 @@
+.nf-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9fafb;
+  text-align: center;
+}
+
+.nf-num {
+  font-size: 78px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.nf-msg {
+  font-size: 17px;
+  color: #6b7280;
+  margin-bottom: 18px;
+}
+
+.nf-back {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}

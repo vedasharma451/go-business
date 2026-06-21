@@ -1,25 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import {BrowserRouter, Route, Switch, Redirect} from 'react-router-dom'
+import LoginForm from './components/LoginForm'
+import Dashboard from './components/Dashboard'
+import ReferralDetails from './components/ReferralDetails'
+import NotFound from './components/NotFound'
+import ProtectedRoute from './components/ProtectedRoute'
+import './App.css'
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const App = () => (
+  <BrowserRouter>
+    <Switch>
+      <Route exact path="/login" component={LoginForm} />
+      <ProtectedRoute exact path="/" component={Dashboard} />
+      <ProtectedRoute exact path="/referral/:id" component={ReferralDetails} />
+      <Route path="/not-found" component={NotFound} />
+      <Redirect exact from="/dashboard/referrals" to="/" />
+      <Redirect to="/not-found" />
+    </Switch>
+  </BrowserRouter>
+)
 
-export default App;
+export default App
